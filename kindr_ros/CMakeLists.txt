@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.28)
+cmake_minimum_required(VERSION 3.16)
 project(kindr_ros)
 
 if("$ENV{ROS_VERSION}" STREQUAL "1")
@@ -69,6 +69,8 @@ if(cmake_clang_tools_FOUND)
 endif(cmake_clang_tools_FOUND)
 
 else() # ROS version 2
+
+add_compile_definitions(ROS2_BUILD=1)
 
 ###############
 ## Configure ##
